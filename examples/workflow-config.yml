@@ -1,0 +1,75 @@
+# .claude/workflow-config.yml
+# Claude Stacked Workflow の設定ファイル
+
+version: 1
+
+# ツール設定
+tools:
+  # worktree管理ツール: phantom（必須）
+  worktree: phantom
+  
+  # Stacked PR ツール: spr（必須）
+  stacked_pr: spr
+  
+  # パッケージマネージャー（/setup で検出、/design で設定）
+  # phantom.config.json の postCreate と連動
+  package_manager: pnpm
+
+# 並列実行設定
+# /task-planner で Parallel Strategy を選択した際の動作
+parallel:
+  # ターミナル管理方法: manual | tmux
+  # manual: 別ターミナルを手動で立ち上げ（デフォルト）
+  # tmux: ペイン分割で1ターミナル内に展開
+  terminal: manual
+  
+  # tmux レイアウト（terminal: tmux の場合）
+  # vertical: 縦分割（上下）
+  # horizontal: 横分割（左右）
+  tmux_layout: vertical
+
+# MCP設定（/setup で検出結果を記録）
+mcp:
+  # Serena: コードナビゲーション、シンボル検索
+  # /reverse でのコード分析を強化
+  serena: true
+  
+  # Context7: ライブラリドキュメント検索
+  # /design, /develop での技術調査を強化
+  context7: true
+  
+  # Playwright: ブラウザ自動化、E2Eテスト
+  # /test:e2e を強化
+  playwright: true
+  
+  # Sequential Thinking: 複雑な問題の段階的思考
+  # /design, /plan, /reverse での推論を強化
+  sequential_thinking: true
+  
+  # Memory: 知識グラフによるセッション間メモリ
+  # /learn でのパターン永続化・検索を強化
+  memory: true
+
+# テスト設定
+# /setup で自動検出、または手動で設定
+test:
+  # パッケージマネージャー: npm | pnpm | yarn | bun | pip | go | cargo
+  runner: pnpm
+  
+  # テストコマンド
+  all: "pnpm test"
+  unit: "pnpm test:unit"
+  integration: "pnpm test:integration"
+  e2e: "pnpm test:e2e"
+  coverage: "pnpm test:coverage"
+
+# PR設定
+pr:
+  # マージ後に自動でブランチ削除（GitHub設定推奨）
+  auto_delete_branch: true
+  
+  # CI必須
+  require_ci: true
+  
+  # レビュー必須（ソロ開発ではfalse可）
+  require_review: false

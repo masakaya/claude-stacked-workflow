@@ -1,0 +1,48 @@
+{
+  "name": "stacked-workflow",
+  "version": "1.0.0",
+  "description": "Git worktree + Stacked PRs を活用した Claude Code 開発ワークフロー。21スキル、7エージェント、5ルール。",
+  "author": "masakaya",
+  "repository": "https://github.com/masakaya/claude-stacked-workflow",
+  "license": "MIT",
+  "commands": [
+    "skills/setup",
+    "skills/design",
+    "skills/reverse",
+    "skills/hotfix",
+    "skills/plan",
+    "skills/task-planner",
+    "skills/develop",
+    "skills/test",
+    "skills/test-unit",
+    "skills/test-integration",
+    "skills/test-e2e",
+    "skills/test-coverage",
+    "skills/test-add",
+    "skills/review",
+    "skills/fix",
+    "skills/rewind",
+    "skills/cleanup",
+    "skills/abort",
+    "skills/status",
+    "skills/checkpoint",
+    "skills/learn"
+  ],
+  "agents": [
+    "agents/spec-writer.md",
+    "agents/architecture-reviewer.md",
+    "agents/code-analyst.md",
+    "agents/plan-reviewer.md",
+    "agents/security-reviewer.md",
+    "agents/build-error-resolver.md",
+    "agents/refactor-cleaner.md"
+  ],
+  "rules": [
+    "rules/spr-commit-convention.md",
+    "rules/security.md",
+    "rules/hooks-best-practices.md",
+    "rules/token-optimization.md",
+    "rules/test-strategy.md"
+  ],
+  "hooks": "hooks/memory-persistence/hooks.json"
+}

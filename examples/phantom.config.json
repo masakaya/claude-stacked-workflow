@@ -1,0 +1,9 @@
+{
+  "copyFiles": [
+    "docs/",
+    ".claude/workflow-config.yml"
+  ],
+  "postCreate": [
+    "pnpm install"
+  ]
+}
