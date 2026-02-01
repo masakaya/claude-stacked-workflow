@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-stacked-workflow",
+  "version": "1.0.0",
+  "description": "Stacked PRs workflow skills for Claude Code with parallel execution support",
+  "owner": {
+    "name": "masakaya",
+    "url": "https://github.com/masakaya"
+  },
+  "homepage": "https://github.com/masakaya/claude-stacked-workflow",
+  "repository": "https://github.com/masakaya/claude-stacked-workflow",
+  "license": "MIT",
+  "plugins": [
+    {
+      "name": "claude-stacked-workflow",
+      "source": "./",
+      "description": "Stacked PRs workflow with parallel execution, progress tracking, and comprehensive development lifecycle support",
+      "version": "1.0.0",
+      "author": {
+        "name": "masakaya"
+      },
+      "homepage": "https://github.com/masakaya/claude-stacked-workflow",
+      "repository": "https://github.com/masakaya/claude-stacked-workflow",
+      "license": "MIT",
+      "keywords": ["stacked-pr", "parallel-execution", "workflow", "git-worktree", "spr", "phantom"],
+      "category": "workflow"
+    }
+  ]
+}
